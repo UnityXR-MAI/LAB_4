@@ -10,6 +10,7 @@ public class Gun : MonoBehaviour
     [SerializeField]
     private bool _hitscan = false;
     private bool _canShoot = true;
+    private int _bullets = 0;
 
     private void Start()
     {
@@ -35,6 +36,9 @@ public class Gun : MonoBehaviour
                     Instantiate(Bullet, _muzzle.position, transform.parent.rotation);
                 }
             }
+
+            _bullets++;
+            ShowBullet.OnAmmmoChange.Invoke(_bullets);
         }
     }
 }
